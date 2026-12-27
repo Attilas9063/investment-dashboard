@@ -1,0 +1,117 @@
+<div class="page-header">
+  <div>
+    <div class="page-title">交易</div>
+  </div>
+  <div class="header-actions">
+    <div class="btn-group">
+      <button class="toggle-btn active" id="market-tw-btn" onclick="switchMarket('TW')">台股</button>
+      <button class="toggle-btn" id="market-us-btn" onclick="switchMarket('US')">美股</button>
+    </div>
+  </div>
+</div>
+
+<!-- 新增交易表單 -->
+<div class="card">
+  <div class="card-title" id="form-title">新增台股交易</div>
+  <div class="form-grid g5">
+    <div class="form-group"><label>日期</label><input id="t-date" type="date"></div>
+    <div class="form-group"><label>股票代號</label><input id="t-symbol" placeholder="如 2330" oninput="this.value=this.value.toUpperCase()"></div>
+    <div class="form-group"><label>股票名稱</label><input id="t-name" placeholder="如 台積電"></div>
+    <div class="form-group"><label>方向</label>
+      <select id="t-dir" onchange="onDirChange()">
+        <option value="buy">買入</option>
+        <option value="sell">賣出</option>
+      </select>
+    </div>
+    <!-- 美股匯率（僅美股顯示） -->
+    <div class="form-group" id="t-rate-group" style="display:none">
+      <label>匯率 (USD/TWD)</label>
+      <input id="t-exrate" type="number" step="0.01" placeholder="32.00" oninput="calcPreview()">
+    </div>
+  </div>
+  <div class="form-grid g5">
+    <div class="form-group"><label>股數</label><input id="t-shares" type="number" placeholder="0" step="any" oninput="calcPreview()"></div>
+    <div class="form-group"><label>成交價</label><input id="t-price" type="number" placeholder="0.00" step="0.01" oninput="calcPreview()"></div>
+    <div class="form-group"><label>手續費 <span style="font-size:10px;color:var(--text3)">(自動)</span></label><input id="t-fee" type="number" placeholder="0" oninput="calcPreview()"></div>
+    <div class="form-group" id="t-tax-group" style="display:none"><label>證交稅 <span style="font-size:10px;color:var(--text3)">(自動)</span></label><input id="t-tax" type="number" placeholder="0" oninput="calcPreview()"></div>
+    <div class="form-group"><label>調整成本</label><input id="t-adjustment" type="number" placeholder="0" step="0.01" oninput="calcPreview()"></div>
+  </div>
+  <div class="form-grid g2">
+    <div class="form-group"><label>備註</label><input id="t-note" placeholder="選填"></div>
+    <div class="form-group" style="display:flex;align-items:flex-end">
+      <button class="btn btn-primary" style="width:100%" onclick="addTrade()"><i class="fa-solid fa-plus"></i> 新增</button>
+    </div>
+  </div>
+  <span id="trade-msg" class="msg"></span>
+
+  <!-- 即時試算 -->
+  <div id="preview-box" style="margin-top:10px;padding:10px 14px;background:var(--surface2);border-radius:var(--radius);font-size:13px;display:none">
+    <span style="color:var(--text2)" id="preview-label">實際支出：</span>
+    <strong id="preview-amount" style="font-size:15px"></strong>
+    <span style="color:var(--text3);font-size:11px;margin-left:8px" id="preview-detail"></span>
+  </div>
+</div>
+
+<!-- 日期篩選 + 交易列表 -->
+<div class="card">
+  <div class="section-header">
+    <div class="card-title" style="margin:0" id="list-title">台股交易</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div class="form-group" style="margin:0;display:flex;align-items:center;gap:6px">
+        <label style="white-space:nowrap;margin:0;font-size:11px">從</label>
+        <input id="filter-from" type="date" style="width:130px;font-size:12px;padding:5px 8px">
+        <label style="white-space:nowrap;margin:0;font-size:11px">到</label>
+        <input id="filter-to" type="date" style="width:130px;font-size:12px;padding:5px 8px">
+      </div>
+      <button class="btn btn-sm btn-primary" onclick="queryTrades()"><i class="fa-solid fa-magnifying-glass"></i> 查詢</button>
+      <span id="date-range-err" style="font-size:11px;color:var(--red)"></span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead id="trades-thead"></thead>
+      <tbody id="trades-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 編輯彈窗 -->
+<div id="edit-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:var(--surface);border-radius:var(--radius-lg);padding:1.5rem;width:620px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.3)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+      <div style="font-size:16px;font-weight:600">編輯交易</div>
+      <button class="btn btn-sm" onclick="closeEditModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="form-grid g3">
+      <div class="form-group"><label>日期</label><input id="e-date" type="date"></div>
+      <div class="form-group"><label>方向</label>
+        <select id="e-dir" onchange="onEditDirChange()">
+          <option value="buy">買入</option>
+          <option value="sell">賣出</option>
+        </select>
+      </div>
+      <div class="form-group" id="e-rate-group" style="display:none">
+        <label>匯率 (USD/TWD)</label>
+        <input id="e-exrate" type="number" step="0.01" placeholder="32.00">
+      </div>
+    </div>
+    <div class="form-grid g2">
+      <div class="form-group"><label>股票代號</label><input id="e-symbol" oninput="this.value=this.value.toUpperCase()"></div>
+      <div class="form-group"><label>股票名稱</label><input id="e-name"></div>
+    </div>
+    <div class="form-grid g3">
+      <div class="form-group"><label>股數</label><input id="e-shares" type="number" step="any"></div>
+      <div class="form-group"><label>成交價</label><input id="e-price" type="number" step="0.01"></div>
+      <div class="form-group"><label>調整成本</label><input id="e-adjustment" type="number" step="0.01" placeholder="0"></div>
+    </div>
+    <div class="form-grid g3">
+      <div class="form-group"><label>手續費</label><input id="e-fee" type="number" placeholder="0"></div>
+      <div class="form-group" id="e-tax-group" style="display:none"><label>證交稅</label><input id="e-tax" type="number" placeholder="0"></div>
+      <div class="form-group"><label>備註</label><input id="e-note"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:1rem">
+      <button class="btn" onclick="closeEditModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveEdit()"><i class="fa-solid fa-check"></i> 儲存</button>
+    </div>
+  </div>
+</div>

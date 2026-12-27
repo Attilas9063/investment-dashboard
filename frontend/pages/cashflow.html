@@ -1,0 +1,39 @@
+<div class="page-header">
+  <div>
+    <div class="page-title">資金異動</div>
+    <div class="page-subtitle">現金餘額 = 存入 − 提取 − 買股支出 + 賣股收入（自動計算）</div>
+  </div>
+</div>
+
+<div class="metric-grid metric-grid-4" id="cash-metrics"></div>
+
+<div class="card">
+  <div class="card-title">新增資金異動</div>
+  <div class="form-grid g4">
+    <div class="form-group"><label>日期</label><input id="cf-date" type="date"></div>
+    <div class="form-group"><label>類型</label>
+      <select id="cf-type">
+        <option value="in">存入（外部資金投入）</option>
+        <option value="out">提取（從帳戶提出）</option>
+      </select>
+    </div>
+    <div class="form-group"><label>金額（TWD）</label><input id="cf-amount" type="number" placeholder="0" min="0"></div>
+    <div class="form-group"><label>備註</label><input id="cf-note" placeholder="選填"></div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="btn btn-primary" onclick="addCashflow()"><i class="fa-solid fa-plus"></i> 新增</button>
+    <span id="cf-msg" class="msg"></span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">現金流水帳（含自動買賣紀錄）</div>
+  <div class="table-wrap">
+    <table><thead><tr>
+      <th>日期</th><th>類型</th><th>來源</th>
+      <th class="r">金額（TWD）</th><th class="r">餘額（TWD）</th>
+      <th>備註</th><th></th>
+    </tr></thead>
+    <tbody id="cashflow-body"></tbody></table>
+  </div>
+</div>

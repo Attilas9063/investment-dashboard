@@ -1,0 +1,39 @@
+<div class="page-header">
+  <div>
+    <div class="page-title">市場總覽</div>
+    <div class="page-subtitle">指數行情與近期走勢</div>
+  </div>
+  <button class="btn-refresh" onclick="refreshMarket()">
+    <i class="fa-solid fa-rotate-right"></i> 重新整理
+  </button>
+</div>
+
+<!-- 指數行情卡片 -->
+<div class="market-cards" id="market-cards">
+  <div class="market-card-skeleton"></div>
+  <div class="market-card-skeleton"></div>
+  <div class="market-card-skeleton"></div>
+  <div class="market-card-skeleton"></div>
+  <div class="market-card-skeleton"></div>
+</div>
+
+<!-- 走勢圖 -->
+<div class="market-chart-wrap">
+  <div class="market-chart-header">
+    <span class="market-chart-title">走勢對比</span>
+    <span class="market-chart-note">以各指數起始點為基準（%）</span>
+    <div class="market-range-group">
+      <button class="market-range-btn active" data-range="1M" onclick="loadHistory('1M')">1M</button>
+      <button class="market-range-btn" data-range="3M" onclick="loadHistory('3M')">3M</button>
+      <button class="market-range-btn" data-range="6M" onclick="loadHistory('6M')">6M</button>
+      <button class="market-range-btn" data-range="YTD" onclick="loadHistory('YTD')">YTD</button>
+      <button class="market-range-btn" data-range="1Y" onclick="loadHistory('1Y')">1Y</button>
+      <button class="market-range-btn" data-range="3Y" onclick="loadHistory('3Y')">3Y</button>
+    </div>
+  </div>
+  <div id="market-loading" class="tech-loading-state">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <p>載入走勢圖中...</p>
+  </div>
+  <div id="market-chart-container" style="display:none; position:relative; height:360px;"></div>
+</div>

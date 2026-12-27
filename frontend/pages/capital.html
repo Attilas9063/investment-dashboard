@@ -1,0 +1,64 @@
+<div class="page-header">
+  <div class="page-title">資金成分</div>
+</div>
+
+<!-- ══ 第一大排：質押設定 ══ -->
+<div class="card">
+  <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+    質押設定
+    <button class="btn btn-sm" onclick="addPledgeRow()"><i class="fa-solid fa-plus"></i> 新增</button>
+  </div>
+  <div id="pledge-rows"></div>
+</div>
+
+<!-- ══ 第二大排：擔保品設定 ══ -->
+<div class="card">
+  <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+    擔保品設定
+    <button class="btn btn-sm" onclick="addCollateralRow()"><i class="fa-solid fa-plus"></i> 新增</button>
+  </div>
+  <div id="collateral-rows"></div>
+</div>
+
+<!-- ══ 第三大排：融資設定 ══ -->
+<div class="card">
+  <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+    融資設定
+    <button class="btn btn-sm" onclick="addMarginRow()"><i class="fa-solid fa-plus"></i> 新增</button>
+  </div>
+  <div id="margin-rows"></div>
+</div>
+
+<button class="btn btn-primary" style="width:100%;margin-bottom:16px" onclick="saveCapital()">
+  <i class="fa-solid fa-floppy-disk"></i> 儲存設定
+</button>
+
+<!-- ══ 第三大排：圓柱圖 ══ -->
+<div class="card">
+  <div class="card-title">資金組成</div>
+  <div style="display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center">
+    <div style="position:relative;height:260px">
+      <canvas id="capitalChart"></canvas>
+    </div>
+    <div id="c-chart-legend" style="font-size:13px"></div>
+  </div>
+</div>
+
+<!-- ══ 第四大排：資金明細 ══ -->
+<div class="card">
+  <div class="card-title">資金明細</div>
+  <table style="width:100%">
+    <tbody>
+      <tr><td style="color:var(--text2);padding:8px 0">總資產（股票+現金，TWD）</td><td class="r" id="c-total-value">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0;border-top:1px solid var(--border)">質押借款合計</td><td class="r neg" id="c-pledge-disp">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0">融資借款合計</td><td class="r neg" id="c-margin-disp">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0;border-top:1px solid var(--border)"><strong>自有資金</strong></td><td class="r" id="c-own-disp">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0;border-top:1px solid var(--border)">槓桿比率</td><td class="r" id="c-leverage">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0">質押維持率</td><td class="r" id="c-pledge-ratio">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0">融資維持率</td><td class="r" id="c-margin-ratio">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0;border-top:1px solid var(--border)">質押年利息合計</td><td class="r" id="c-pledge-interest">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0">融資年利息合計</td><td class="r" id="c-margin-interest">—</td></tr>
+      <tr><td style="color:var(--text2);padding:8px 0"><strong>合計年利息</strong></td><td class="r neg" id="c-total-interest">—</td></tr>
+    </tbody>
+  </table>
+</div>

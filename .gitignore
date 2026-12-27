@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/fundamentals_cache.json
+research/market_data/**/*.csv
+research/fundamentals/*.txt
+!research/fundamentals/README.txt
+.env

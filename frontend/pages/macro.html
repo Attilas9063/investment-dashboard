@@ -1,0 +1,22 @@
+<div class="page-header">
+  <div>
+    <div class="page-title">總經指標</div>
+    <div class="page-subtitle">全球主要總體經濟指標追蹤</div>
+  </div>
+  <div class="header-actions">
+    <span id="macro-updated" class="price-status">
+      <span class="dot" id="macro-dot"></span>
+      <span id="macro-updated-text">—</span>
+    </span>
+    <button class="btn" onclick="macroRefresh()" id="macro-refresh-btn">
+      <i class="fa-solid fa-rotate-right"></i> 更新
+    </button>
+  </div>
+</div>
+
+<div id="macro-main">
+  <div class="loading-placeholder">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <p>載入中…</p>
+  </div>
+</div>

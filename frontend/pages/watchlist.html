@@ -1,0 +1,30 @@
+<!-- watchlist.html - 觀察清單 -->
+<div style="padding:20px;font-family:var(--font-main,'IBM Plex Mono',monospace);color:var(--text-main,#dde8f5)">
+
+  <!-- 標題 -->
+  <div style="margin-bottom:24px;border-bottom:1px solid var(--border-color,#1e2d3d);padding-bottom:14px;display:flex;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-size:14px;font-weight:700;color:var(--accent,#2563eb);letter-spacing:0.08em;text-transform:uppercase">WATCHLIST</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8);margin-top:3px">自選標的追蹤</div>
+    </div>
+    <button onclick="wlRefresh()" style="background:none;border:1px solid var(--border-color,#1e2d3d);color:var(--text-muted,#7a90a8);border-radius:6px;padding:4px 12px;cursor:pointer;font-size:11px">重新整理</button>
+  </div>
+
+  <!-- 新增標的 -->
+  <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+    <select id="wl-market" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);color:var(--text-main,#dde8f5);border-radius:6px;padding:6px 10px;font-size:12px">
+      <option value="US">美股 US</option>
+      <option value="TW">台股 TW</option>
+    </select>
+    <input id="wl-input" type="text" placeholder="輸入代號，如 NVDA 或 2330"
+      style="flex:1;min-width:160px;background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);color:var(--text-main,#dde8f5);border-radius:6px;padding:6px 10px;font-size:12px"
+      onkeydown="if(event.key==='Enter')wlAdd()">
+    <button onclick="wlAdd()" style="background:var(--accent,#2563eb);border:none;color:#fff;border-radius:6px;padding:6px 16px;cursor:pointer;font-size:12px;font-weight:700">新增</button>
+  </div>
+
+  <!-- 清單 -->
+  <div id="wl-list">
+    <div style="color:var(--text-muted,#7a90a8);font-size:12px;text-align:center;padding:40px 0">載入中…</div>
+  </div>
+
+</div>

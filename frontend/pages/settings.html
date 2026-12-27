@@ -1,0 +1,123 @@
+<div class="page-header">
+  <div class="page-title">設定</div>
+</div>
+
+<div class="card">
+  <div class="card-title">通知設定</div>
+  <div class="setting-row">
+    <div>
+      <div class="setting-label">Discord Webhook URL</div>
+      <div class="setting-desc">到價通知會發送至此 Webhook。在 Discord 頻道設定中建立 Webhook 後貼上網址。</div>
+    </div>
+    <div class="setting-control" style="flex-direction:column;align-items:flex-end;gap:6px;">
+      <input id="discord-webhook-input" type="text" style="width:320px" placeholder="https://discord.com/api/webhooks/...">
+      <button class="btn btn-sm btn-primary" onclick="saveWebhookS()">儲存</button>
+    </div>
+  </div>
+  <div id="webhook-msg" style="font-size:11px;padding-top:4px;color:var(--text3)"></div>
+</div>
+
+<div class="card">
+  <div class="card-title">顯示設定</div>
+  <div class="setting-row">
+    <div><div class="setting-label">深色模式</div><div class="setting-desc">切換深色 / 淺色介面</div></div>
+    <div class="setting-control">
+      <label class="switch"><input type="checkbox" id="dark-toggle" onchange="setThemeS(this.checked)"><span class="switch-slider"></span></label>
+    </div>
+  </div>
+  <div class="setting-row">
+    <div><div class="setting-label">字體大小</div><div class="setting-desc">調整整體介面文字大小</div></div>
+    <div class="setting-control">
+      <div class="font-btns">
+        <button class="font-btn" id="font-sm" onclick="setFontS(12)">小</button>
+        <button class="font-btn active" id="font-md" onclick="setFontS(14)">中</button>
+        <button class="font-btn" id="font-lg" onclick="setFontS(16)">大</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">匯率設定</div>
+  <div class="setting-row">
+    <div>
+      <div class="setting-label">USD / TWD 匯率</div>
+      <div class="setting-desc">用於美股市值換算為台幣。可手動輸入或自動抓取。</div>
+    </div>
+    <div class="setting-control">
+      <input id="usd-rate-input" type="number" step="0.01" style="width:90px" placeholder="32.00">
+      <button class="btn btn-sm" onclick="fetchRateS()"><i class="fa-solid fa-rotate"></i> 抓取</button>
+      <button class="btn btn-sm btn-primary" onclick="saveRateS()">儲存</button>
+    </div>
+  </div>
+  <div id="rate-msg" style="font-size:11px;padding-top:4px;color:var(--text3)"></div>
+</div>
+
+<div class="card">
+  <div class="card-title">手續費設定</div>
+  <div class="setting-row">
+    <div>
+      <div class="setting-label">手續費折扣</div>
+      <div class="setting-desc">券商手續費折扣，用於計算持股頁含賣出成本的未實現損益（台股固定 0.1425%）</div>
+    </div>
+    <div class="setting-control">
+      <input id="fee-discount-input" type="number" step="0.1" min="1" max="10" style="width:70px" placeholder="6">
+      <span style="font-size:13px;color:var(--text2)">折</span>
+      <button class="btn btn-sm btn-primary" onclick="saveFeeDiscountS()">儲存</button>
+    </div>
+  </div>
+  <div id="fee-discount-msg" style="font-size:11px;padding-top:4px;color:var(--text3)"></div>
+</div>
+
+<div class="card">
+  <div class="card-title">股價更新</div>
+  <div class="setting-row">
+    <div><div class="setting-label">上次更新時間</div><div class="setting-desc" id="last-update-time">—</div></div>
+    <div class="setting-control">
+      <button class="btn btn-sm btn-primary" onclick="loadPage('holdings')"><i class="fa-solid fa-briefcase"></i> 前往持股頁更新</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">效能</div>
+  <div class="setting-row">
+    <div>
+      <div class="setting-label">清除瀏覽器快取</div>
+      <div class="setting-desc">載入變慢時使用，清除後頁面會重新載入</div>
+    </div>
+    <div class="setting-control">
+      <button class="btn btn-sm" onclick="clearCacheS()"><i class="fa-solid fa-broom"></i> 清除快取</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">資料備份與還原</div>
+  <div class="setting-row">
+    <div><div class="setting-label">匯出備份</div><div class="setting-desc">將所有資料匯出為 JSON 檔案</div></div>
+    <div class="setting-control"><a class="btn btn-sm" href="/api/settings/export" download="investment_backup.json"><i class="fa-solid fa-download"></i> 匯出 JSON</a></div>
+  </div>
+  <div class="setting-row">
+    <div><div class="setting-label">匯入備份</div><div class="setting-desc">從 JSON 備份還原資料（將覆蓋現有資料）</div></div>
+    <div class="setting-control">
+      <button class="btn btn-sm" onclick="document.getElementById('import-file').click()"><i class="fa-solid fa-upload"></i> 匯入 JSON</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importDataS(this)">
+    </div>
+  </div>
+  <div class="setting-row">
+    <div><div class="setting-label" style="color:var(--red)">清除所有資料</div><div class="setting-desc">刪除所有交易、快照與資金紀錄（不可還原）</div></div>
+    <div class="setting-control"><button class="btn btn-sm btn-danger" onclick="clearAllS()"><i class="fa-solid fa-trash"></i> 清除</button></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">關於</div>
+  <div class="setting-row">
+    <div><div class="setting-label">版本</div></div>
+    <div style="font-size:12px;color:var(--text2)">v2.1 · 本地模組化版本</div>
+  </div>
+  <div class="setting-row">
+    <div><div class="setting-label">資料位置</div><div class="setting-desc">data/db.json（專案資料夾內）</div></div>
+  </div>
+</div>

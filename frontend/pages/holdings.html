@@ -1,0 +1,38 @@
+<div class="page-header">
+  <div>
+    <div class="page-title">持股</div>
+    <div class="page-subtitle">均價與股數由交易紀錄自動計算・目前股價可手動輸入或自動抓取</div>
+  </div>
+  <div class="header-actions">
+    <div class="btn-group">
+      <button class="toggle-btn active" id="hf-all" onclick="filterHoldings('all')">全部</button>
+      <button class="toggle-btn" id="hf-TW" onclick="filterHoldings('TW')">台股</button>
+      <button class="toggle-btn" id="hf-US" onclick="filterHoldings('US')">美股</button>
+    </div>
+    <button class="btn btn-sm btn-primary" onclick="fetchAllPricesH()">
+      <i class="fa-solid fa-rotate"></i> 更新股價
+    </button>
+  </div>
+</div>
+
+<!-- 更新結果 -->
+<div id="price-update-result" style="font-size:12px;margin-bottom:10px;min-height:18px"></div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>市場</th><th>代號</th><th>名稱</th>
+        <th class="r">股數</th><th class="r">均價</th>
+        <th class="r">目前股價</th><th class="r">市值(原幣)</th>
+        <th class="r">市值(TWD)</th><th class="r">總成本</th>
+        <th class="r">未實現損益</th><th class="r">損益%</th>
+      </tr></thead>
+      <tbody id="holdings-body"></tbody>
+      <tfoot id="holdings-foot"></tfoot>
+    </table>
+  </div>
+</div>
+<div style="font-size:11px;color:var(--text3);padding:0 0.25rem">
+  <i class="fa-solid fa-circle-info"></i> 目前股價欄可直接輸入修改，按 Enter 儲存。
+</div>

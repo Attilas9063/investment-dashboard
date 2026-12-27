@@ -1,0 +1,136 @@
+================================================================
+程式碼摘要
+================================================================
+建立日期：2026-05-19
+最後更新：2026-05-28（log_029）
+用途：AI交接用，補充現況摘要的技術細節
+
+================================================================
+一、db.json 資料結構
+================================================================
+
+{
+  "trades": [...],
+  "snapshots": [...],
+  "cashflows": [...],
+  "prices": { "TW_2330": 價格, "FUT_2330": 價格 },
+  "futures_trades": [
+    {
+      "id", "date", "symbol", "contract_type",
+      "action", "lots", "price", "fee", "tax", "note"
+    }
+  ],
+  "settings": {
+    "futures_alert": {
+      "2330_TW.csv": {
+        "position": { "lots", "avgCost", "cash", "price" },
+        "params": { ... }
+      }
+    }
+  },
+  "macro": { "vix", "us10y", "us30y", "gold", "oil" },
+  "watchlist": [...],
+  "alerts": [...]
+}
+
+================================================================
+二、後端模組清單
+================================================================
+
+modules/
+  db.py / trades.py / holdings.py / cashflow.py / assets.py
+  settings.py
+  fundamental.py / technical.py
+  market.py
+  futures_data.py   CSV端點 + 即時端點（Yahoo Finance）+ 即時報價端點
+  futures_trades.py 多合約支援、均成本修正
+  futures_trades.py / alerts.py / macro.py
+  watchlist.py
+  news.py
+
+================================================================
+三、合約類型規格
+================================================================
+
+contract_type    乘數      說明
+-------------------------------------------------
+large_stock      2000     大股期（原大台積期）
+small_stock      100      小股期（原小台積期）
+tx               200      大台指
+mtx              50       小台指
+imtx             10       微台指
+
+均成本計算：
+  買進時：totalCost += lots × price × multiplier + fee
+  avgPrice = totalCost ÷ (lots × multiplier)
+
+損益計算：
+  已實現：(賣出價 - 均成本) × 口數 × multiplier - 手續費 - 期交稅
+  未實現：(當前價 - 均成本) × 口數 × multiplier - 預估出場手續費 - 預估期交稅
+
+預估出場成本：
+  手續費：60元/口
+  期交稅：成交金額 × 0.00002（十萬分之二）
+
+================================================================
+四、futures_data.py 端點
+================================================================
+
+舊端點（CSV，備援）：
+  GET /api/futures_data/target/<filename>
+  GET /api/futures_data/bull_bear_history
+  GET /api/futures_data/indices
+  GET /api/futures_data/futures_list
+
+即時端點（Yahoo Finance）：
+  GET /api/futures_data/target_live/<symbol>   回測用，需本地CSV
+  GET /api/futures_data/bull_bear_history_live
+  GET /api/futures_data/quote/<symbol>         ← 新增，輕量即時報價
+    → 直接從 Yahoo Finance 抓最新收盤價
+    → 不依賴本地 CSV
+    → 供持有部位 / 損益統計頁面使用
+
+================================================================
+五、futures_trades.py 端點
+================================================================
+
+  GET    /api/futures_trades/          → 取得交易紀錄（支援篩選）
+  POST   /api/futures_trades/          → 新增交易
+  PUT    /api/futures_trades/<id>      → 編輯交易
+  DELETE /api/futures_trades/<id>      → 刪除交易
+  GET    /api/futures_trades/holdings  → 持倉（含均成本、未實現損益）
+  GET    /api/futures_trades/summary   → 損益統計摘要
+
+================================================================
+六、app.js API 工具函式
+================================================================
+
+  GET    = (url)       => api('GET', url)
+  POST   = (url, body) => api('POST', url, body)
+  PUT    = (url, body) => api('PUT', url, body)    ← 新增
+  DELETE = (url)       => api('DELETE', url)
+
+================================================================
+七、JS 模組清單
+================================================================
+
+期貨相關：
+  futures.js              期貨主選單
+  futures_backtest.js     回測系統
+  futures_alert.js        警示系統
+  futures_bullbear.js     牛熊判斷
+  futures_trades.js       交易紀錄（多合約、PUT編輯）
+  futures_holdings.js     持有部位（即時報價、預估出場成本）
+  futures_overview.js     損益統計（即時報價、多合約乘數）
+
+其他：
+  watchlist.js / news.js / macro.js 等
+
+================================================================
+八、警示系統重要設計說明
+================================================================
+
+key 的一致性（重要！）：
+  alCurrentSymbol = filename（例：2330_TW.csv）
+  alSaveParams/alSavePosition → POST body.symbol = alCurrentSymbol
+  alLoadSaved(filename) → GET ?symbol=filename

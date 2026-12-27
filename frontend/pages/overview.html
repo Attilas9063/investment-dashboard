@@ -1,0 +1,45 @@
+<div class="page-header">
+  <div>
+    <div class="page-title">總覽</div>
+    <div class="page-subtitle" id="overview-date"></div>
+  </div>
+</div>
+
+<!-- 指標卡片 -->
+<div class="metric-grid" id="overview-metrics">
+  <div class="metric"><div class="metric-label">載入中…</div></div>
+</div>
+
+<!-- 持股分佈（全寬） -->
+<div class="card">
+  <div class="section-header" style="margin-bottom:8px">
+    <div class="card-title" style="margin:0">持股分佈（含現金）</div>
+    <div class="chart-toggle">
+      <button class="toggle-btn active" id="pie-cost-btn" onclick="setPieMode('cost')">成本</button>
+      <button class="toggle-btn" id="pie-val-btn" onclick="setPieMode('value')">現值</button>
+    </div>
+  </div>
+  <div style="position:relative;height:300px"><canvas id="holdingsChart"></canvas></div>
+</div>
+
+<!-- 資產水位趨勢（全寬） -->
+<div class="card">
+  <div class="card-title">資產水位趨勢（TWD）</div>
+  <div style="position:relative;height:240px"><canvas id="assetMiniChart"></canvas></div>
+</div>
+
+<!-- 最近交易 -->
+<div class="card">
+  <div class="section-header">
+    <div class="card-title" style="margin:0">最近 10 筆交易</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>日期</th><th>市場</th><th>代號</th><th>名稱</th>
+        <th>方向</th><th class="r">股數</th><th class="r">成交價</th><th class="r">金額</th>
+      </tr></thead>
+      <tbody id="recent-trades-body"></tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<!-- futures_overview.html - 期貨損益統計 -->
+<div class="page-header">
+  <div>
+    <div class="page-title">期貨損益統計</div>
+    <div class="page-subtitle">已實現損益來自交易紀錄・未實現損益以當前股價計算</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-sm" onclick="loadPage('futures')">← 返回期貨</button>
+  </div>
+</div>
+
+<!-- 指標卡片 -->
+<div class="metric-grid" id="fo-metrics">
+  <div class="metric"><div class="metric-label">載入中…</div></div>
+</div>
+
+<!-- 各標的損益明細 -->
+<div class="card">
+  <div class="card-title">各標的損益明細</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>標的</th>
+        <th class="r">已實現損益</th>
+        <th class="r">未實現損益</th>
+        <th class="r">總損益</th>
+        <th class="r">交易次數</th>
+      </tr></thead>
+      <tbody id="fo-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 最近交易 -->
+<div class="card">
+  <div class="card-title">最近 10 筆交易</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>日期</th><th>標的</th><th>操作</th>
+        <th class="r">口數</th><th class="r">成交價</th><th class="r">損益</th>
+      </tr></thead>
+      <tbody id="fo-recent-body"></tbody>
+    </table>
+  </div>
+</div>

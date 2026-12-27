@@ -1,0 +1,39 @@
+<div class="page-header">
+  <div>
+    <div class="page-title">技術面</div>
+    <div class="page-subtitle">K線圖表與均線分析</div>
+  </div>
+</div>
+
+<div class="technical-toolbar">
+  <div class="technical-select-wrap">
+    <label class="technical-label">選擇股票</label>
+    <select id="tech-symbol-select" onchange="onSymbolChange()">
+      <option value="">載入中...</option>
+    </select>
+  </div>
+  <div class="technical-ma-toggles">
+    <label class="technical-label">均線顯示</label>
+    <div class="ma-toggle-group">
+      <button class="ma-btn active" data-ma="10" onclick="toggleMA(this)">MA10</button>
+      <button class="ma-btn active" data-ma="20" onclick="toggleMA(this)">MA20</button>
+      <button class="ma-btn active" data-ma="50" onclick="toggleMA(this)">MA50</button>
+      <button class="ma-btn active" data-ma="200" onclick="toggleMA(this)">MA200</button>
+    </div>
+  </div>
+</div>
+
+<div class="technical-chart-wrap">
+  <div id="tech-loading" class="tech-loading-state">
+    <i class="fa-solid fa-chart-candlestick fa-spin"></i>
+    <p>載入圖表中...</p>
+  </div>
+  <div id="tech-error" class="tech-error-state" style="display:none">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <p id="tech-error-msg">載入失敗</p>
+  </div>
+  <div id="tech-chart" style="display:none">
+    <div id="kline-container" style="width:100%; height:420px;"></div>
+    <div id="volume-container" style="width:100%; height:120px; margin-top:4px;"></div>
+  </div>
+</div>

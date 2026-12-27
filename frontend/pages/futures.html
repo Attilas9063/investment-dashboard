@@ -1,0 +1,54 @@
+<!-- futures.html -->
+<div id="futures-main"></div>
+
+<style>
+/* ── 牛熊判斷 ── */
+.bb-wrap { padding: 20px; max-width: 900px; }
+.bb-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.bb-title { font-size: 18px; font-weight: 600; color: var(--text-main, #dde8f5); margin-bottom: 4px; }
+.bb-sub { font-size: 12px; color: var(--text-muted, #7a90a8); }
+.bb-refresh-btn { padding: 7px 14px; background: transparent; border: 1px solid var(--border-color, #1e2d3d); border-radius: 5px; color: var(--text-muted, #7a90a8); font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.15s; }
+.bb-refresh-btn:hover { border-color: var(--accent, #2563eb); color: var(--accent, #2563eb); }
+.bb-overall { border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; border: 1px solid var(--border-color, #1e2d3d); background: var(--card-bg, #0d1117); }
+.bb-overall-loading { color: var(--text-muted, #7a90a8); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.bb-overall-bull { border-color: rgba(22,163,74,0.4) !important; background: rgba(22,163,74,0.06) !important; }
+.bb-overall-bear { border-color: rgba(220,38,38,0.4) !important; background: rgba(220,38,38,0.06) !important; }
+.bb-overall-status { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+.bb-overall-status.bull { color: #16a34a; }
+.bb-overall-status.bear { color: #dc2626; }
+.bb-overall-desc { font-size: 13px; color: var(--text-muted, #7a90a8); }
+.bb-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+.bb-card { background: var(--card-bg, #0d1117); border: 1px solid var(--border-color, #1e2d3d); border-radius: 8px; padding: 16px; position: relative; overflow: hidden; }
+.bb-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.bb-card.bull::before { background: #16a34a; }
+.bb-card.bear::before { background: #dc2626; }
+.bb-card.unknown::before { background: #6b7280; }
+.bb-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.bb-card-name { font-size: 14px; font-weight: 600; color: var(--text-main, #dde8f5); }
+.bb-card-badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 3px; }
+.bb-card-badge.bull { background: rgba(22,163,74,0.15); color: #16a34a; }
+.bb-card-badge.bear { background: rgba(220,38,38,0.15); color: #dc2626; }
+.bb-card-badge.unknown { background: rgba(107,114,128,0.15); color: #6b7280; }
+.bb-card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.bb-card-stat { font-size: 11px; color: var(--text-muted, #7a90a8); }
+.bb-card-stat span { display: block; font-size: 13px; font-weight: 500; color: var(--text-main, #dde8f5); margin-top: 2px; }
+.bb-card-stat span.neg { color: #dc2626; }
+.bb-card-stat span.pos { color: #16a34a; }
+.bb-card-triggers { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-color, #1e2d3d); }
+.bb-trigger-item { font-size: 11px; color: #dc2626; display: flex; align-items: center; gap: 5px; margin-top: 3px; }
+.bb-trigger-item::before { content: '⚠'; font-size: 10px; }
+.bb-rules { background: var(--card-bg, #0d1117); border: 1px solid var(--border-color, #1e2d3d); border-radius: 8px; padding: 14px 16px; }
+.bb-rules-title { font-size: 11px; font-weight: 600; color: var(--text-muted, #7a90a8); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.bb-rules-item { font-size: 12px; color: var(--text-muted, #7a90a8); display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bb-rules-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.bb-rules-dot.red { background: #dc2626; }
+.bb-rules-dot.green { background: #16a34a; }
+
+/* ── 回測 Tab ── */
+.futures-tabs { display: flex; gap: 4px; padding: 16px 20px 0; border-bottom: 1px solid var(--border-color, #1e2d3d); background: var(--card-bg, #0d1117); }
+.futures-tab { padding: 9px 20px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--text-muted, #7a90a8); font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.15s; margin-bottom: -1px; }
+.futures-tab:hover { color: var(--text-main, #dde8f5); }
+.futures-tab.active { color: var(--accent, #2563eb); border-bottom-color: var(--accent, #2563eb); }
+.futures-tab-content { padding: 0; min-height: calc(100vh - 150px); overflow-y: auto; }
+.futures-tab-content.active { display: block; }
+</style>

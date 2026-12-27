@@ -1,0 +1,40 @@
+<div class="page-header">
+  <div class="page-title">資產水位</div>
+</div>
+
+<div class="card">
+  <div class="card-title">新增資產快照</div>
+  <div class="form-grid g5">
+    <div class="form-group"><label>日期</label><input id="a-date" type="date"></div>
+    <div class="form-group"><label>台股市值（TWD）</label><input id="a-tw" type="number" placeholder="0"></div>
+    <div class="form-group"><label>美股市值（USD）</label><input id="a-us" type="number" placeholder="0"></div>
+    <div class="form-group"><label>現金（TWD）</label><input id="a-cash" type="number" placeholder="0"></div>
+    <div class="form-group"><label>其他（TWD）</label><input id="a-other" type="number" placeholder="0"></div>
+  </div>
+  <div class="form-grid g2">
+    <div class="form-group"><label>備註</label><input id="a-note" placeholder="選填，如月底結算"></div>
+    <div class="form-group" style="display:flex;align-items:flex-end;gap:8px">
+      <button class="btn" onclick="autoFill()"><i class="fa-solid fa-wand-magic-sparkles"></i> 自動帶入</button>
+      <button class="btn btn-primary" style="flex:1" onclick="addSnapshot()"><i class="fa-solid fa-plus"></i> 記錄快照</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">資產水位歷史圖</div>
+  <div style="position:relative;height:280px"><canvas id="assetFullChart"></canvas></div>
+</div>
+
+<div class="card">
+  <div class="section-header">
+    <div class="card-title" style="margin:0">歷史快照</div>
+  </div>
+  <div class="table-wrap">
+    <table><thead><tr>
+      <th>日期</th><th class="r">台股(TWD)</th><th class="r">美股(USD)</th>
+      <th class="r">現金(TWD)</th><th class="r">其他(TWD)</th>
+      <th class="r">總計(TWD)</th><th>備註</th><th></th>
+    </tr></thead>
+    <tbody id="assets-body"></tbody></table>
+  </div>
+</div>

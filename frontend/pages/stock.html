@@ -1,0 +1,80 @@
+<!-- stock.html - 股票子選單 -->
+<div style="padding:20px;font-family:var(--font-main,'IBM Plex Mono',monospace);color:var(--text-main,#dde8f5)">
+  <div style="margin-bottom:24px;border-bottom:1px solid var(--border-color,#1e2d3d);padding-bottom:14px">
+    <div style="font-size:14px;font-weight:700;color:var(--accent,#2563eb);letter-spacing:0.08em;text-transform:uppercase">STOCK</div>
+    <div style="font-size:10px;color:var(--text-muted,#7a90a8);margin-top:3px">股票投資管理</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
+
+    <div onclick="loadPage('overview')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">📊</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">總覽</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">資產概況與損益</div>
+    </div>
+
+    <div onclick="loadPage('holdings')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">💼</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">持股</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">持倉明細與損益</div>
+    </div>
+
+    <div onclick="loadPage('trades')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">🔄</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">交易</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">買賣紀錄管理</div>
+    </div>
+
+    <div onclick="loadPage('fundamental')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">🔍</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">基本面</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">估值與財務分析</div>
+    </div>
+
+    <div onclick="loadPage('technical')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">📈</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">技術面</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">K線與均線分析</div>
+    </div>
+
+    <div onclick="loadPage('market')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">🌏</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">市場總覽</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">指數與牛熊判斷</div>
+    </div>
+
+    <div onclick="loadPage('cashflow')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">💸</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">資金異動</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">存入提取紀錄</div>
+    </div>
+
+    <div onclick="loadPage('assets')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">💧</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">資產水位</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">歷史快照與趨勢</div>
+    </div>
+
+    <div onclick="loadPage('capital')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">⚖️</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">資金成分</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">質押融資槓桿管理</div>
+    </div>
+
+    <div onclick="loadPage('watchlist')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">👀</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">觀察清單</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">自選標的追蹤</div>
+    </div>
+
+    <div onclick="loadPage('alerts')" style="background:var(--card-bg,#111318);border:1px solid var(--border-color,#1e2d3d);border-radius:8px;padding:20px 16px;cursor:pointer;transition:border-color 0.15s" onmouseover="this.style.borderColor='var(--accent,#2563eb)'" onmouseout="this.style.borderColor='var(--border-color,#1e2d3d)'">
+      <div style="font-size:22px;margin-bottom:8px">🔔</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text-main,#dde8f5);margin-bottom:4px">到價提醒</div>
+      <div style="font-size:10px;color:var(--text-muted,#7a90a8)">設定目標價通知</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function renderStock() {}
+</script>

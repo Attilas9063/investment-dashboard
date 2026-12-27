@@ -1,0 +1,35 @@
+<!-- futures_holdings.html - 期貨持有部位 -->
+<div class="page-header">
+  <div>
+    <div class="page-title">期貨持有部位</div>
+    <div class="page-subtitle">均價與口數由交易紀錄自動計算・未實現損益已扣除預估平倉手續費與期交稅</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-sm" onclick="fhLoad()"><i class="fa-solid fa-rotate-right"></i> 重新整理</button>
+    <button class="btn btn-sm" onclick="loadPage('futures')">← 返回期貨</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>標的</th>
+        <th class="r">持倉口數</th>
+        <th class="r">均成本</th>
+        <th class="r">當前報價</th>
+        <th class="r">合約總值</th>
+        <th class="r">未實現損益</th>
+        <th class="r">損益%</th>
+        <th class="r">預估出場成本</th>
+        <th>操作</th>
+      </tr></thead>
+      <tbody id="fh-body"></tbody>
+      <tfoot id="fh-foot"></tfoot>
+    </table>
+  </div>
+</div>
+<div style="font-size:11px;color:var(--text3);padding:0 0.25rem">
+  <i class="fa-solid fa-circle-info"></i> 報價欄位載入時自動抓取即時資料，亦可手動輸入後按 Enter 或點「更新」儲存。
+  預估出場成本包含手續費（60元/口）與期交稅（成交金額×0.002%）。
+</div>
