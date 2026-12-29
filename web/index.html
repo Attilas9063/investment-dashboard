@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>投資儀表板</title>
+    <meta
+      name="description"
+      content="投資儀表板：整合台股、美股和期貨，自動更新每日收盤價，看總資產、槓桿、技術面、基本面，也能做策略回測。"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.finmindtrade.com https://discord.com https://*.discord.com https://discordapp.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="icon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Saira+Semi+Condensed:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="bar" id="bar"></header>
+    <main id="view"></main>
+    <div id="toast" role="status"></div>
+    <noscript>這個網頁需要開啟 JavaScript。</noscript>
+    <script src="feed.js"></script>
+  </body>
+</html>

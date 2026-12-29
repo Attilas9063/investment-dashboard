@@ -1,10 +1,19 @@
 # 投資儀表板 Portfolio Tracker
 
-把股票、期貨和總體經濟指標集中在同一個系統，在自己的電腦上執行，資料也只存在自己的電腦。
+把股票、期貨和總體經濟指標集中在同一個系統。有兩個版本：
+
+- **網頁版（新）**：打開 [attilas9063.github.io/investment-dashboard](https://attilas9063.github.io/investment-dashboard/) 就能用，台股和美股自動更新每日收盤價，交易紀錄只存在自己的瀏覽器。說明見 [web/README.md](web/README.md)。
+- **本機版**：在自己的電腦上執行，資料也只存在自己的電腦。以下是本機版的說明。
+
+[![網頁版](images/web.webp)](https://attilas9063.github.io/investment-dashboard/)
+
+> 網頁版的股價是真實收盤價，持股和交易是示範資料。
+
+## 本機版
 
 ![市場總覽](images/market.webp)
 
-> 畫面中的數據為測試資料，不是真實行情或資產。
+> 本機版畫面中的數據為測試資料，不是真實行情或資產。
 
 ## 功能
 
